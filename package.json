@@ -1,0 +1,8 @@
+{
+  "name": "promptly-extension",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {"test": "node --test tests/*.test.js tests/*.cjs"},
+  "engines": {"node": ">=22"},
+  "devDependencies": {"jsdom": "25.0.1"}
+}

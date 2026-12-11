@@ -1,0 +1,13 @@
+[
+  {"draft":"make me a fancy cute cat wearing a top hat it has to be superrrr. cute though lol oh yeah and wearing a top hat please and thank you","accepted":"Create an exceptionally cute, fancy cat wearing a top hat."},
+  {"draft":"Write a card ending with \"Please and thank you!\".","accepted":"Write a card ending with \"Please and thank you!\".","lost":"Write a card."},
+  {"draft":"Draft a reply declining Tuesday. Under 80 words. Don’t give a reason.","accepted":"Draft a reply declining Tuesday. Under 80 words. Don’t give a reason.","lost":"Draft a short reply declining Tuesday."},
+  {"draft":"Please format <invoice_id>, {{total}} and ${unit} on one line.","accepted":"Format <invoice_id>, {{total}} and ${unit} on one line.\n","lost":"Format <invoice_id>, {{total}} and unit on one line."},
+  {"draft":"Can you explain this?\n```js\nconst value = 42;\n```","accepted":"Explain this:\n```js\nconst value = 42;\n```","lost":"Explain this:\n```js\nlet value = 42;\n```"},
+  {"draft":"Please repeat `x_y` then `x_y`.","accepted":"Repeat `x_y` then `x_y`.","lost":"Repeat `x_y`."},
+  {"draft":"Please use the label \"needs review\".","accepted":"Use the label \"needs review\".","lost":"Use the label \"review\"."},
+  {"draft":"Please keep it under 80 words.","accepted":"Keep it under 80 words.","lost":"Keep it under 180 words."},
+  {"draft":"Please cite https://example.org/a.","accepted":"Cite https://example.org/a.","lost":"Cite https://example.org/abc."},
+  {"draft":"Please keep [COUNT] <= 42.","accepted":"Keep [COUNT] <= 42.","lost":"Keep [COUNT] >= 42."},
+  {"draft":"Help me reply to them.","accepted":"Help me reply to them."}
+]

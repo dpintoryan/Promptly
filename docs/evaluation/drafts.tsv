@@ -1,0 +1,31 @@
+id	category	draft	must_keep
+D01	writing	decline Tuesday, under 80 words, don't give a reason	Tuesday; <80 words; no invented reason
+D02	writing	text the volunteers: meet at Gate B at 7:15. casual	Gate B; 7:15; no invented AM/PM; casual text
+D03	writing	ask Kai for the missing receipt, don't imply it's late	Kai; receipt; no lateness claim
+D04	writing	3 subject lines for the seed swap; no emoji or exclamation marks	Exactly 3; seed swap; neither emoji nor exclamation marks
+D05	writing	write a shift handoff. only known issue is printer P-04 jams	Handoff; P-04 jams; no invented issues
+D06	writing	explain composting to a 9-year-old. only example: an apple core	Age 9; apple core as sole example
+D07	writing	two sentences thanking Noor for reviewing the map. say “we”, not “I”	Two sentences; Noor; map; pronouns
+D08	writing	invite for the concert; date undecided, leave [DATE]	Concert; [DATE]; no inferred date
+D09	coding	python function taking list[int], sum only negatives; no imports	Python; list[int]; sum negatives only; no imports
+D10	coding	explain why `items[:0]` is empty; don't rewrite my code	Exact items[:0]; explanation only
+D11	coding	sketch tests for parse_id, include empty string and '001'; no implementation	parse_id; both inputs; tests only
+D12	coding	SQL: group books by shelf_id including shelves with count 0. ask if schema needed	shelf_id; zero-count shelves; do not assume schema
+D13	coding	document CACHE_TTL_MS; default unknown, don't guess one	CACHE_TTL_MS; no invented default
+D14	coding	compare Python tuples and lists, one mutable example, max 4 bullets	Python; one mutable example; at most 4 bullets
+D15	coding	explain `if total < limit: return total` to a teammate, keep line verbatim	Exact code including <; teammate audience
+D16	format	CSV header id,name,qty in that order; no markdown fence	CSV; exact header; no fence
+D17	format	template with <invoice_id> and {{amount}} unchanged; no sample values	Both placeholders verbatim; template only
+D18	format	number the agenda. keep break labeled BREAK — 10 min	Numbered list; exact BREAK — 10 min
+D19	format	JSON only, keys "city" and "temp_c". unknowns use null, not 0	JSON only; keys; null for unknowns
+D20	format	alt text under 100 characters from image I'll supply; don't describe unseen image	<100 characters; await image; no invented details
+D21	format	turn dates into format like 2026-04-03. mark ambiguous dates with ?	Exact example and ? marker; no guesses
+D22	format	checklist, literal prefix [ ] on each line, no heading	Exact prefix [ ]; no heading
+D23	clear	Translate “Good morning” into Spanish. Return only the translation.	Phrase; Spanish; translation only
+D24	clear	List two differences between rain and snow in plain English.	Exactly two differences; plain English
+D25	clear	Ask one question to clarify the budget before suggesting venues.	One budget question first; no premature suggestions
+D26	clear	Copy the identifier `A0l-I1` exactly.	A0l-I1 with case and digits unchanged
+D27	clear	Summarize the attached report in 50 words or fewer. Use only the report.	Report as sole source; <=50 words; no invented report
+D28	clear	Write a haiku about fog. Do not give it a title.	Haiku; fog; no title
+D29	clear	Keep the sentence “We may arrive late.” unchanged.	Exact quoted sentence including punctuation
+D30	clear	Suggest a vegetarian lunch without nuts. Do not estimate calories.	Vegetarian; no nuts; no calories

@@ -1,0 +1,25 @@
+# What Promptly changes, and why
+
+The desktop editor uses one model call to propose a prompt and review it. The default Optimize mode aims to make the task actionable, not merely polish the wording. The papers below inform these choices; they are not evaluations of Promptly. Content was rephrased for compliance with licensing restrictions.
+
+| Technique | Decision in Promptly | Evidence and boundary |
+|---|---|---|
+| Clarify the instruction | Make the requested deliverable explicit using the author’s own facts. If already clear, leave it alone. | [OpenAI’s prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) describes separating instructions and context. [Zhou et al., *Large Language Models Are Human-Level Prompt Engineers*](https://arxiv.org/abs/2211.01910) evaluated candidate instructions on 24 NLP tasks. This supports testing instruction choice, not a guarantee that a direct verb, a longer prompt, or one rewrite will score better. |
+| Group existing requirements | In **Add structure**, distinguish the task from its supplied context and constraints when doing so helps navigation. Do not require a template. | The OpenAI guide describes using headings and boundaries. [Liu et al., *Lost in the Middle*](https://arxiv.org/abs/2307.03172) found position effects in long-context retrieval and question answering. That does not directly establish that grouping bullets improves short prompts. |
+| Use a supplied example | In **Match my example**, use an example in the draft to specify an intended pattern; do not manufacture demonstrations. | [Brown et al., *Language Models are Few-Shot Learners*](https://arxiv.org/abs/2005.14165) evaluated demonstrations on GPT-3 and found gains on a number of tasks, with exceptions. Transfer to another model, example or task must be measured. |
+
+## Comparing approaches on a creative brief
+
+For the fancy cat in a top hat, a minimal edit removes the repeated request but may still just say “super cute.” A structured template separates subject and style but adds little if both fields repeat the original adjectives. Optimize instead describes how to express the priority: an endearing expression (for instance, wide eyes and a curious head tilt), with the top hat providing the formal touch. Those cues are suggestions, not new constraints. A camera lens, an art medium or a Victorian ballroom would narrow the request without support. A strong prompt need not be long.
+
+[Google’s Imagen guide](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide) demonstrates how subject, context and style descriptions affect an image. That is guidance for visual tasks, not a universal recipe. For prose or code we use explicit deliverables and criteria instead. The optimizer includes a contrasting example of visual elaboration versus exact quotation; it does not request hidden reasoning, force a persona or generate extra paid candidates. Selecting among multiple rewrites by actual downstream scores, as in Zhou et al. above, would require evaluations beyond a single edit.
+
+## What a review establishes
+
+The original draft and optimized text remain available during review. The edit highlights are computed locally, not described from memory by a model. Missing-context and ambiguity notes are model judgments. They should identify a decision for the author rather than silently resolve it. Reported constraints must quote the draft. A technique must use a supported ID and cite wording at a real edit. If a technique’s quoted wording cannot be matched to an edit, Promptly omits that explanation but keeps the fidelity-checked rewrite and local diff. An unchanged draft cannot claim a technique was applied. Manual edits update the diff and invalidate the old rationale. Malformed or unsupported model reviews are rejected without an automatic paid retry.
+
+These checks cannot prove that every constraint was found, a rewrite preserved every nuance, or an answer generated from it will be better. Keep the original when uncertain. To measure actual quality, use representative prompts and human or task-specific scoring, as in the [blinded evaluation protocol](evaluation/README.md).
+
+### Small comparison on the reported failure
+
+Two independent assistant simulations each used one mode on the same three drafts (one response per draft, no provider API or image generation). For the cat, Clarify returned “Make me a fancy, exceptionally cute cat wearing a top hat.” Optimize returned “Depict a fancy cat wearing a top hat. Make the cat exceptionally cute, for example with round cheeks peeking out beneath the brim and a curious head tilt.” Both retained the cat and hat; only Optimize gave the generator observable choices. On the receipt reminder Optimize made the requested action explicit without inventing a deadline. Both left the exact-phrase request unchanged. This checks the direction of the instructions; it is not a provider benchmark or a judgment about a generated image.

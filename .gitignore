@@ -8,3 +8,9 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local release archives and unblinded evaluation data
+/dist/
+/docs/evaluation/runs/
+
+/node_modules/
