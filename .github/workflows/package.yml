@@ -1,0 +1,37 @@
+name: Package
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: promptly-chrome
+          path: dist/Promptly-*.zip
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: powershell -ExecutionPolicy Bypass -File scripts/package-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: promptly-windows
+          path: dist/Promptly-windows-*.zip
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/package-macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: promptly-macos
+          path: dist/Promptly-macOS-*.zip

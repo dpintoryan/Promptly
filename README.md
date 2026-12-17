@@ -1,135 +1,97 @@
-# Promptly — Standalone Edition
+# Promptly
 
-A Chrome extension that transforms raw AI prompts into structured, high-quality prompts using proven prompt engineering frameworks. Supports **OpenAI, Anthropic, Google Gemini, DeepSeek, and Grok**. No backend, no accounts — just your own API key stored locally.
+Promptly turns a rough prompt into one clearer prompt, then asks you to accept it. It runs on your machine. You bring an API key from OpenAI, Anthropic, Google Gemini, DeepSeek, or Grok, and each click of **Improve this draft** sends that draft once to the provider you picked.
 
----
+There are three ways to use it:
 
-## What It Does
+- **Chrome extension** for writing in the browser
+- **Mac app** for any app, opened with Control + Option + P
+- **Windows app** for any app, opened with Ctrl + Alt + P
 
-Paste a raw prompt, choose a framework, and Promptly rewrites it into a structured prompt that gets better results from any AI tool. After optimizing, it runs both prompts through your chosen AI and shows you the **real output token difference**.
+## What an edit does
 
-**Three frameworks:**
-| Framework | Best for |
+Paste a draft, pick a goal, and review the suggestion beside the original. Use it, keep the original, or copy it. Promptly checks that code, quoted text, placeholders, links, numbers, and explicit limits from the draft are still present. If a suggestion drops one, it is rejected and your draft stays as you wrote it.
+
+| Goal | What it aims for |
 |---|---|
-| **TCRTE** (Role, Context, Task, Constraints, Output Format) | Work, school, planning, email |
-| **Chain-of-Thought** | Math, decisions, debugging, reasoning |
-| **Few-Shot** | Copying a style, format, tone, or pattern |
+| **Optimize** | Make the requested result easier to produce, using only details from the draft |
+| **Clarify** | The smallest edit that makes the draft easier to follow |
+| **Add structure** | Group details that are already there |
+| **Match my example** | Follow an example included in the draft. It does not invent one |
 
----
+On the Mac and Windows apps, **Explain changes** is optional. The highlight of what was added and removed is computed on the device. Notes about missing context are labeled as notes, and a technique is shown only when its quote matches the edit.
 
-## Supported Providers
+The Chrome extension can also take a selection from a plain textarea on the current tab, after you turn that on. It reads the selection you make, and it replaces that selection only after you accept the edit.
 
-| Provider | Models | Key format |
-|---|---|---|
-| **OpenAI** | gpt-4o, gpt-4o-mini, gpt-4-turbo | `sk-...` |
-| **Anthropic** | claude-opus-4-5, claude-sonnet-4-5, claude-haiku | `sk-ant-...` |
-| **Google Gemini** | gemini-2.0-flash, gemini-1.5-pro, gemini-1.5-flash | `AIza...` |
-| **DeepSeek** | deepseek-chat, deepseek-reasoner | `sk-...` |
-| **Grok (xAI)** | grok-2-latest, grok-2-vision-latest | `xai-...` |
+## Background
 
-You can save API keys for multiple providers and switch between them at any time using the provider chip in the header.
+I built the first Promptly in college as a hosted service. People signed in with Google, I kept accounts and credit balances in MongoDB, and the service called the models with keys I issued. It had real users. The part they came back for was the editor, so I removed the accounts, the credits, and the server. This repository is that editor, with a Chrome extension and native Mac and Windows apps that share it.
 
----
+## Install
 
-## Installation
+### Chrome
 
-### Step 1 — Get an API Key
-
-Get a key from whichever provider you want to use:
-
-| Provider | Where to get a key |
-|---|---|
-| OpenAI | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) |
-| Anthropic | [console.anthropic.com/account/keys](https://console.anthropic.com/account/keys) |
-| Google Gemini | [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey) |
-| DeepSeek | [platform.deepseek.com/api_keys](https://platform.deepseek.com/api_keys) |
-| Grok (xAI) | [console.x.ai](https://console.x.ai/) |
-
-### Step 2 — Download Promptly
+1. Clone this repository, or download the source ZIP and unzip it.
+2. Open `chrome://extensions`.
+3. Turn on **Developer mode**.
+4. Choose **Load unpacked** and select the folder that contains `manifest.json`.
+5. Open Promptly, choose a provider, and save your key. The key is stored in `chrome.storage.local` for that browser profile.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/promptly-standalone.git
+git clone https://github.com/dpintoryan/Promptly.git
 ```
 
-Or download the ZIP from GitHub and extract it.
+`scripts/package.sh` builds `dist/Promptly-3.0.0.zip` for the same unpacked folder.
 
-### Step 3 — Load into Chrome
+### Mac
 
-1. Open Chrome → navigate to `chrome://extensions`
-2. Enable **Developer mode** (top-right toggle)
-3. Click **Load unpacked**
-4. Select the `promptly-standalone` folder
-5. The Promptly ✦ icon will appear in your toolbar
+The app requires macOS 14 or later, with Xcode or the Command Line Tools. From the repository root:
 
-### Step 4 — Set Up Your Provider
+```bash
+scripts/package-macos.sh
+```
 
-1. Click the Promptly icon
-2. Select your provider from the 5 cards
-3. Choose a model
-4. Enter your API key
-5. Click **Save & Start** — Promptly verifies the key with a test call then opens the main interface
+That writes `dist/Promptly.app` and a zip beside it. API keys go in the macOS Keychain. Preferences and history stay in local app defaults. Control + Option + P opens the panel from the menu bar.
 
----
+### Windows
 
-## Switching Providers
+The app requires the [WebView2 runtime](https://developer.microsoft.com/microsoft-edge/webview2/), which current Windows 11 installations already include. From the repository root:
 
-Click the **provider chip** in the top-right of the extension (e.g. "OpenAI") to open the setup screen. Select any provider — if you've previously saved a key for it, it will be pre-filled. Each provider's key is stored separately so you can switch freely.
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/package-windows.ps1
+```
 
----
+That writes `dist/Promptly-windows-win-x64` (or `win-arm64` on an ARM machine) and a zip of the same folder. Run `Promptly.exe`. Ctrl + Alt + P opens it, and closing the window leaves it in the tray. API keys are stored with Windows data protection for the current user, under `%LocalAppData%\Promptly`. The editor itself cannot open network connections. The app sends the provider request and refuses any URL outside the five provider endpoints.
 
 ## Privacy
 
-- API keys are stored in `chrome.storage.local` — never sent anywhere except directly to the selected provider's API
-- Prompt history is stored in `chrome.storage.local` — never sent to any server
-- No analytics, no tracking, no external services beyond the selected AI provider
+Promptly has no account and no Promptly server in this version. A rewrite is sent only after you click Improve, and only to the provider selected in the window. History stays on the device. You can turn history off, clear everything except favorites, and remove one provider’s key without touching the others. Saving a key does not send a test request.
 
----
+## Develop
 
-## Cost
-
-Each optimization fires **two API calls** in parallel:
-1. **Optimization call** — generates the structured prompt (up to 1024 output tokens)
-2. **Comparison call** — runs your raw prompt to measure baseline output tokens (up to 512 tokens)
-
-Approximate output token pricing per provider (as of 2025):
-
-| Provider | Per 1M output tokens |
-|---|---|
-| OpenAI gpt-4o | $10.00 |
-| Anthropic claude-sonnet | $15.00 |
-| Google gemini-2.0-flash | $0.60 |
-| DeepSeek deepseek-chat | $1.10 |
-| Grok grok-2 | $15.00 |
-
-A typical optimization costs less than $0.003. Update `costPer1M` in `providers.js` if pricing changes.
-
----
-
-## File Structure
-
-```
-promptly-standalone/
-├── manifest.json    — Extension config, host permissions for all providers
-├── popup.html       — Full UI (setup, optimize, history views)
-├── popup.js         — UI logic, optimization flow, token comparison
-├── providers.js     — All provider definitions, API call implementations
-├── storage.js       — chrome.storage.local helpers (multi-provider key storage)
-├── icons/           — Extension icons
-└── README.md
+```bash
+npm install
+npm test
 ```
 
----
+Tests cover the rewrite checks, provider requests, history, the Chrome popup, and the Mac and Windows editor bridges. `dotnet run --project windows/Promptly.csproj -- --smoke-test` opens the Windows app, checks that the editor is ready, and exits. On a Mac, the app’s `--smoke-test` launch does the same.
 
-## Customization
+The picker in `providers.js` lists model IDs that were current when this version was assembled. You can type any model ID your key is allowed to call.
 
-**Add a new provider** — add an entry to `PROVIDERS` in `providers.js`, implement a `callXxx()` function, add a case in `callProvider()`, add the host to `manifest.json` host_permissions, and add a card in `popup.html`.
+Notes on the editing rules live in [docs/PROMPT_METHODS.md](docs/PROMPT_METHODS.md). [docs/evaluation/README.md](docs/evaluation/README.md) is the protocol for comparing two builds. This repository does not ship scores from that protocol. [docs/PROMPTLY_UPDATE_PLAN.md](docs/PROMPTLY_UPDATE_PLAN.md) is the brief for leaving the hosted service.
 
-**Change pricing** — update `costPer1M` in the relevant provider entry in `providers.js`.
+## Layout
 
-**Change default model** — update `defaultModel` in the provider entry in `providers.js`.
-
----
+```
+manifest.json, popup.html, popup.js   Chrome extension
+editor.css                             Shared editor styles
+providers.js, quality.js, storage.js   Provider calls, literal checks, local history
+inline.js                              Optional textarea selection in Chrome
+macos/                                 Mac panel, Keychain, and global shortcut
+windows/                               Windows tray app, DPAPI keys, and global shortcut
+docs/                                  Editing notes and the comparison protocol
+```
 
 ## License
 
-MIT — free to use, modify, and distribute.
+MIT. See [LICENSE](LICENSE).

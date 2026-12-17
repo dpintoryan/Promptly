@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Promptly · Draft editor</title>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body class="desktop">
+  <h1>Promptly</h1>
+  <p class="lede">Ctrl + Alt + P anywhere to open. Type here or paste with Ctrl+V.</p>
+  <details id="settings">
+    <summary>Provider &amp; privacy</summary>
+    <fieldset id="config">
+      <label>Provider<select id="provider"></select></label>
+      <label>Model ID<input id="model" list="models" autocomplete="off"></label>
+      <datalist id="models"></datalist>
+      <label>API key (stored with Windows data protection for this user)<input type="password" id="key" autocomplete="off" spellcheck="false"></label>
+      <div class="row">
+        <button id="save">Save provider</button>
+        <button id="remove">Remove this provider’s key</button>
+      </div>
+      <label><input id="remember" type="checkbox"> Save successful rewrites to local history</label>
+    </fieldset>
+  </details>
+  <main>
+    <label for="draft">Original draft</label>
+    <textarea id="draft" autofocus placeholder="What should the AI produce? Add audience, source material, or limits if they matter."></textarea>
+    <label for="mode">Editing goal</label>
+    <select id="mode">
+      <option value="optimize">Optimize · make the intent actionable</option>
+      <option value="clarify">Clarify · smallest useful edit</option>
+      <option value="structure">Add structure · organize existing details</option>
+      <option value="example">Match my example · include it in the draft</option>
+    </select>
+    <p id="disclosure"></p>
+    <div class="row">
+      <button class="primary" id="improve" disabled>Improve this draft</button>
+      <button id="cancel" hidden>Cancel request</button>
+    </div>
+    <p id="status" role="status"></p>
+    <section id="review" hidden>
+      <label for="suggestion">Optimized prompt · editable</label>
+      <textarea id="suggestion"></textarea>
+      <div class="row">
+        <button id="returnCopy" class="primary">Copy &amp; return · then Ctrl+V</button>
+        <button id="use">Use as next draft</button>
+        <button id="keep">Keep original</button>
+        <button id="copy">Copy suggestion</button>
+        <button id="explain" aria-controls="explanation" aria-expanded="false">Explain changes</button>
+      </div>
+      <div id="explanation" hidden>
+        <h2>Exactly what changed</h2>
+        <p>Struck out = removed · underlined = added</p>
+        <div id="changes"></div>
+        <section id="analysis" aria-label="Prompt review"></section>
+        <p>Check the meaning, especially limits and missing context.</p>
+      </div>
+    </section>
+  </main>
+  <details id="history">
+    <summary>Local history</summary>
+    <div id="entries"></div>
+    <button id="clearHistory">Clear history except favorites</button>
+  </details>
+  <script src="desktop.js"></script>
+  <script src="storage.js"></script>
+  <script src="providers.js"></script>
+  <script src="quality.js"></script>
+  <script src="review.js"></script>
+  <script src="review-ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

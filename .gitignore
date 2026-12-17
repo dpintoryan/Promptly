@@ -14,3 +14,5 @@ Thumbs.db
 /docs/evaluation/runs/
 
 /node_modules/
+/windows/bin/
+/windows/obj/

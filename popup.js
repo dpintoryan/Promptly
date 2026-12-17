@@ -32,7 +32,7 @@ function sync() {
   const id = settings.promptly_provider;
   el('disclosure').textContent = settings.promptly_api_keys[id]
     ? `Improve sends this draft to ${PROVIDERS[id].name} (${modelFor(id)}). Your provider may charge for the request.`
-    : 'To edit a live draft, save a provider and API key first. The demo works offline.';
+    : 'Save a provider and API key before improving a draft.';
 }
 async function update(values) { await STORE.set(values); Object.assign(settings, values); sync(); }
 function busy(on) {
@@ -91,7 +91,7 @@ handle('draft','input',() => { dropReview(); dropTarget(); status(''); });
 handle('mode','change',dropReview);
 handle('suggestion','input',showChanges);
 handle('keep','click',() => { dropReview(); status('Original kept.'); draft.focus(); });
-handle('returnCopy','click',async () => { await desktop.returnWithCopy(previewValue()); status('Copied. Press ⌘V in your app to paste.'); });
+handle('returnCopy','click',async () => { await desktop.returnWithCopy(previewValue()); status(`Copied. Press ${desktop.pasteKeys || '⌘V'} in your app to paste.`); });
 handle('copy','click',async () => { const text = previewValue(); if (desktop) await desktop.copy(text); else await navigator.clipboard.writeText(text); status('Copied suggestion.'); });
 handle('use','click',async () => {
   const text = previewValue();
@@ -105,18 +105,7 @@ handle('capture','click',async () => {
   draft.value = text; dropReview(); captured = true; el('use').textContent = 'Apply to selection'; status('Selection captured locally. Review before sending.');
 });
 handle('undo','click',async () => { await undoSelection(); dropTarget(); dropReview(); status('Original selection restored on page.'); });
-handle('demo','click',() => {
-  const demo = el('example'); demo.hidden = !demo.hidden;
-  el('demo').setAttribute('aria-expanded', String(!demo.hidden)); el('demo').textContent = demo.hidden ? 'Show offline demo' : 'Hide offline demo';
-});
 handle('provider','change',displayProviderForm);
-handle('tryExample','click',() => {
-  if (request || (draft.value && !confirm('Replace this draft with the bundled example?'))) return;
-  dropTarget(); draft.value = el('demoDraft').textContent;
-  const report = sampleReview(draft.value,el('demoEdit').textContent); preview(report.text,report);
-  status('Offline sample. Review the edit or try Keep original.');
-  suggestion.focus();
-});
 handle('save','click',async () => {
   const id = el('provider').value, model = el('model').value.trim(), key = el('key').value.trim();
   if (!model || !key) throw new Error('Enter a model ID and key before saving.');

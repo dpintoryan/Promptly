@@ -329,22 +329,13 @@ private final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
         pollEditor()
     }
     private func pollEditor() {
-        // Only fixed test code and public example content; never inspect keys or user drafts.
+        // Only fixed test code; never inspect keys or user drafts.
         web.evaluateJavaScript("""
             (() => {
               const el = id => document.getElementById(id);
               if (!el('provider')?.options.length || el('improve')?.disabled !== false) return 'wait';
-              const example = el('example'), demo = el('demo');
-              if (!example?.hidden || !demo) return 'fail';
-              demo.click();
-              if (example.hidden || demo.getAttribute('aria-expanded') !== 'true') return 'fail';
-              el('tryExample').click();
-              const edit = el('suggestion').value;
-              if (!el('explanation').hidden) return 'fail';
-              el('explain').click();
-              if (el('explanation').hidden || el('review').hidden || !edit.includes('under 80 words') || !el('changes').querySelector('ins')) return 'fail';
-              el('use').click();
-              return el('review').hidden && el('draft').value === edit ? 'pass' : 'fail';
+              if (el('demo') || el('example') || el('tryExample')) return 'fail';
+              return el('draft')?.value === '' && el('review')?.hidden ? 'pass' : 'fail';
             })()
             """) { value, error in
                 guard error == nil, let state = value as? String else { self.finishSmoke(false) }

@@ -1,9 +1,32 @@
 'use strict';
 // Bridge only the services the bundled editor uses. No Chrome runtime or server.
+// macOS replies through WKScriptMessageHandlerWithReply. Windows replies on chrome.webview.
 (() => {
-  const send = message => window.webkit.messageHandlers.promptly.postMessage(message);
+  const webkit = window.webkit?.messageHandlers?.promptly;
+  const webview = window.chrome?.webview;
+  if (!webkit && !webview) return;
+  const pending = new Map();
+  if (!webkit) {
+    webview.addEventListener('message', event => {
+      const message = event.data;
+      const wait = message && pending.get(message.reply);
+      if (!wait) return;
+      pending.delete(message.reply);
+      if (message.ok) wait.resolve(message.value);
+      else wait.reject(new Error(message.error || 'Promptly could not complete that action.'));
+    });
+  }
+  const send = message => {
+    if (webkit) return webkit.postMessage(message);
+    const reply = crypto.randomUUID();
+    return new Promise((resolve, reject) => {
+      pending.set(reply, {resolve, reject});
+      webview.postMessage({...message, reply});
+    });
+  };
   const keyName = 'promptly_api_keys';
   window.promptlyDesktop = Object.freeze({
+    pasteKeys: webkit ? '⌘V' : 'Ctrl+V',
     storage: {
       async get(defaults) {
         const names = Object.keys(defaults).filter(k => k !== keyName && k !== 'promptly_inline');

@@ -12,12 +12,14 @@ version = manifest['version']
 if not re.fullmatch(r'[0-9]+(?:\.[0-9]+){0,3}', version):
     raise SystemExit('Invalid manifest version')
 files = {'manifest.json', 'popup.html', 'popup.js', 'providers.js', 'storage.js',
-         'quality.js', 'inline.js', 'LICENSE', *manifest['icons'].values()}
+         'quality.js', 'inline.js', 'editor.css', 'LICENSE', *manifest['icons'].values()}
 class PopupScripts(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == 'script' and attrs.get('src') not in files:
             raise SystemExit('Popup script missing from packaging list: ' + str(attrs.get('src')))
+        if tag == 'link' and attrs.get('rel') == 'stylesheet' and attrs.get('href') not in files:
+            raise SystemExit('Stylesheet missing from packaging list: ' + str(attrs.get('href')))
 PopupScripts().feed(Path('popup.html').read_text())
 for name in sorted(files):
     p = Path(name)

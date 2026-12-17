@@ -25,7 +25,7 @@ mkdir -p "$contents/MacOS" "$editor"
 cp LICENSE "$contents/Resources/LICENSE"
 cp macos/Info.plist "$contents/Info.plist"
 plutil -lint "$contents/Info.plist"
-cp quality.js providers.js storage.js popup.js macos/desktop.js macos/review.js macos/review-ui.js macos/index.html "$editor/"
+cp quality.js providers.js storage.js popup.js editor.css macos/desktop.js macos/review.js macos/review-ui.js macos/index.html "$editor/"
 # No Chrome manifest, content script, or extension-only popup HTML in the app.
 MACOSX_DEPLOYMENT_TARGET=14.0 xcrun --sdk macosx swiftc -O -target "$arch-apple-macosx14.0" \
   macos/main.swift -o "$contents/MacOS/Promptly"
@@ -39,7 +39,7 @@ unzip -tq "$stage/$zip"
 # Check the archive against the intended bundle, not just against the staging tree.
 {
   printf '%s\n' "$app/Contents/Info.plist" "$app/Contents/Resources/LICENSE" "$app/Contents/MacOS/Promptly" "$app/Contents/_CodeSignature/CodeResources"
-  for asset in quality.js providers.js storage.js popup.js desktop.js review.js review-ui.js index.html; do
+  for asset in quality.js providers.js storage.js popup.js editor.css desktop.js review.js review-ui.js index.html; do
     printf '%s/Contents/Resources/editor/%s\n' "$app" "$asset"
   done
 } | LC_ALL=C sort > "$stage/expected"

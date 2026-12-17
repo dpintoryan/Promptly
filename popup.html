@@ -1,19 +1,67 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Promptly · Draft editor</title>
-<style>
-:root {color-scheme:light dark;font:14px/1.45 system-ui,sans-serif} body{margin:0;padding:1rem;width:380px} h1{font-size:1.4rem;margin:0} h2,summary{font-size:1rem;font-weight:650} p{margin:.45rem 0} label,textarea,select{display:block} textarea,input:not([type=checkbox]),select{width:100%;box-sizing:border-box;padding:.45rem} textarea{min-height:6rem;resize:vertical} main,fieldset{display:grid;gap:.55rem} fieldset{min-width:0;border:0;margin:0;padding:0} button{padding:.4rem .65rem;cursor:pointer} .row{display:flex;gap:.45rem;flex-wrap:wrap} .primary{background:#3347a3;color:white;border:0;border-radius:4px} details,section{margin:.65rem 0;border-top:1px solid #8886;padding-top:.5rem} summary{cursor:pointer} pre,del,ins,#changes{white-space:pre-wrap;overflow-wrap:anywhere} del{background:#782e36;color:white} ins{background:#196347;color:white} [hidden]{display:none!important} #status{font-weight:600} button:focus-visible,summary:focus-visible{outline:2px solid #738aff} label{margin-top:.3rem}
-</style></head><body>
-<h1>Promptly</h1><p>Edit a prompt without changing what it asks for.</p>
-<button id="demo" aria-controls="example" aria-expanded="false">Show offline demo</button>
-<section hidden id="example"><h2>Bundled example · no request</h2><p><b>Original:</b> need a reply that says no to Tuesday. under 80 words. don’t give a reason.</p><p><b>Suggestion:</b> Draft a reply declining Tuesday. Keep it under 80 words. Don’t give a reason.</p></section>
-<details id="settings"><summary>Provider &amp; privacy</summary><fieldset id="config">
-<label>Provider<select id="provider"></select></label><label>Model ID<input id="model" list="models" autocomplete="off"></label><datalist id="models"></datalist>
-<label>API key (stored in this profile)<input type="password" id="key" autocomplete="off" spellcheck="false"></label><div class="row"><button id="save">Save provider</button><button id="remove">Remove this provider’s key</button></div>
-<label><input id="remember" type="checkbox"> Save successful rewrites to local history</label><label><input id="inline" type="checkbox"> Enable selected-text editing on request</label></fieldset></details>
-<main><button id="capture" hidden>Capture selected textarea text</button><label for="draft">Original draft</label><textarea id="draft" placeholder="What should the AI produce? Add audience, source material, or limits if they matter."></textarea>
-<label for="mode">Editing goal</label><select id="mode"><option value="optimize">Optimize · make the intent actionable</option><option value="clarify">Clarify · smallest useful edit</option><option value="structure">Add structure · organize existing details</option><option value="example">Match my example · include it in the draft</option></select>
-<p id="disclosure"></p><div class="row"><button class="primary" id="improve" disabled>Improve this draft</button><button id="cancel" hidden>Cancel request</button></div>
-<p id="status" role="status"></p>
-<section id="review" hidden><label for="suggestion">Suggested prompt · editable</label><textarea id="suggestion"></textarea><details><summary>What changed?</summary><div id="changes"></div></details><p>Check the meaning, especially limits and missing context.</p><div class="row"><button id="use">Use edit</button><button id="keep">Keep original</button><button id="copy">Copy suggestion</button></div></section><button id="undo" hidden>Undo page replacement</button></main>
-<details id="history"><summary>Local history</summary><div id="entries"></div><button id="clearHistory">Clear history except favorites</button></details>
-<script src="storage.js"></script><script src="providers.js"></script><script src="quality.js"></script><script src="inline.js"></script><script src="popup.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Promptly · Draft editor</title>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body class="popup">
+  <h1>Promptly</h1>
+  <p class="lede">Edit a prompt without changing what it asks for.</p>
+  <details id="settings">
+    <summary>Provider &amp; privacy</summary>
+    <fieldset id="config">
+      <label>Provider<select id="provider"></select></label>
+      <label>Model ID<input id="model" list="models" autocomplete="off"></label>
+      <datalist id="models"></datalist>
+      <label>API key (stored in this profile)<input type="password" id="key" autocomplete="off" spellcheck="false"></label>
+      <div class="row">
+        <button id="save">Save provider</button>
+        <button id="remove">Remove this provider’s key</button>
+      </div>
+      <label><input id="remember" type="checkbox"> Save successful rewrites to local history</label>
+      <label><input id="inline" type="checkbox"> Enable selected-text editing on request</label>
+    </fieldset>
+  </details>
+  <main>
+    <button id="capture" hidden>Capture selected textarea text</button>
+    <label for="draft">Original draft</label>
+    <textarea id="draft" placeholder="What should the AI produce? Add audience, source material, or limits if they matter."></textarea>
+    <label for="mode">Editing goal</label>
+    <select id="mode">
+      <option value="optimize">Optimize · make the intent actionable</option>
+      <option value="clarify">Clarify · smallest useful edit</option>
+      <option value="structure">Add structure · organize existing details</option>
+      <option value="example">Match my example · include it in the draft</option>
+    </select>
+    <p id="disclosure"></p>
+    <div class="row">
+      <button class="primary" id="improve" disabled>Improve this draft</button>
+      <button id="cancel" hidden>Cancel request</button>
+    </div>
+    <p id="status" role="status"></p>
+    <section id="review" hidden>
+      <label for="suggestion">Suggested prompt · editable</label>
+      <textarea id="suggestion"></textarea>
+      <details><summary>What changed?</summary><div id="changes"></div></details>
+      <p>Check the meaning, especially limits and missing context.</p>
+      <div class="row">
+        <button id="use">Use edit</button>
+        <button id="keep">Keep original</button>
+        <button id="copy">Copy suggestion</button>
+      </div>
+    </section>
+    <button id="undo" hidden>Undo page replacement</button>
+  </main>
+  <details id="history">
+    <summary>Local history</summary>
+    <div id="entries"></div>
+    <button id="clearHistory">Clear history except favorites</button>
+  </details>
+  <script src="storage.js"></script>
+  <script src="providers.js"></script>
+  <script src="quality.js"></script>
+  <script src="inline.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -44,7 +44,8 @@ async function openPopup(t, seed = {}) {
     assert.ok(node, `popup.html must contain #${name}`);
     return node;
   };
-  for (const name of ['draft', 'suggestion', 'improve', 'demo', 'cancel']) id(name);
+  for (const name of ['draft', 'suggestion', 'improve', 'cancel']) id(name);
+  for (const name of ['demo', 'example', 'tryExample']) assert.equal(doc.getElementById(name), null);
   for (const script of doc.querySelectorAll('script[src]')) {
     const src = script.getAttribute('src');
     assert.match(src, /^[\w.-]+\.js$/, 'load only packaged scripts');
@@ -59,16 +60,10 @@ async function openPopup(t, seed = {}) {
   return { doc, id, data, writes, calls, type, shortcut, window: w };
 }
 
-test('demo works without a key, makes no request and leaves the draft untouched', async t => {
+test('typing before a rewrite makes no request and leaves the draft as entered', async t => {
   const p = await openPopup(t);
   p.type(draft);
-  const visibility = () => [...p.doc.querySelectorAll('[hidden]')];
-  const before = visibility();
-  p.id('demo').click(); await turn();
-  assert.notDeepEqual(visibility(), before, 'demo should reveal the bundled example');
   assert.equal(p.id('draft').value, draft);
-  p.id('demo').click(); await turn();
-  assert.deepEqual(visibility(), before, 'second click hides the example');
   assert.equal(p.calls.length, 0);
 });
 

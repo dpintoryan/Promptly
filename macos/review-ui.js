@@ -6,11 +6,6 @@ const methodEvidence = Object.freeze({
   structure: ['Group existing requirements', 'Liu et al., Lost in the Middle: information position affected retrieval in long inputs. Grouping requirements is a design choice, not a proven gain for every draft.'],
   example: ['Use a supplied example', 'Brown et al., Language Models are Few-Shot Learners: examples helped GPT-3 on several tasks, with uneven results. Use examples you supplied, not invented ones.'],
 });
-function sampleReview(original, text) {
-  return PromptReview.parse(original,JSON.stringify({text,
-    missingContext:['Which report should the AI summarize? Attach it or paste its text when you use the prompt.'],
-    ambiguity:[], constraints:['Keep it under 80 words.'], techniques:[{id:'clarity',before:'Make a summary of',after:'Summarize',why:'A direct verb names the same deliverable without the extra wording.'}]}));
-}
 function renderDesktopReview(original, text, report, changes, analysis) {
   const node = (tag,value) => { const n = document.createElement(tag); n.textContent = value; return n; };
   const parts = document.createDocumentFragment();
