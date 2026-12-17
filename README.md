@@ -25,7 +25,7 @@ The Chrome extension can also take a selection from a plain textarea on the curr
 
 ## Background
 
-I built the first Promptly in college as a hosted service. People signed in with Google, I kept accounts and credit balances in MongoDB, and the service called the models with keys I issued. It had real users. The part they came back for was the editor, so I removed the accounts, the credits, and the server. This repository is that editor, with a Chrome extension and native Mac and Windows apps that share it.
+I built the first Promptly in college as a hosted service. People signed in with Google, I kept accounts and credit balances in MongoDB, and the service called the models with keys I issued. It had real users. With advancements in AI model environments and workflows I found the purpose lost, so I removed the accounts, the credits, and the server. This repository is that editor, with a Chrome extension and native Mac and Windows apps that share it.
 
 ## Install
 
